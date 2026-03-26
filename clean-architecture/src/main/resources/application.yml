@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: clean-architecture-payment
+server:
+  port: 8080
+logging:
+  level:
+    com.demo.clean: DEBUG

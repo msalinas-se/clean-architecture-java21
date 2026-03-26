@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: hexagonal-payment
+server:
+  port: 8081
+logging:
+  level:
+    com.demo.hexagonal: DEBUG

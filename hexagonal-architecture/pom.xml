@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.demo</groupId>
+        <artifactId>clean-architecture-java21</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>hexagonal-architecture</artifactId>
+
+    <!--
+        Hexagonal Architecture (Ports & Adapters) — Structure:
+
+                    ┌─────────────────────────────────┐
+          REST  ──► │  Primary     │   Domain   │  Secondary  │ ──► DB
+        (Driving)   │  Adapters    │            │  Adapters   │  (Driven)
+                    │  (input/)    │            │  (output/)  │
+                    └──────────────┼────────────┼─────────────┘
+                                   │  Ports &   │
+                                   │  Adapters  │
+                                   └────────────┘
+
+        Key difference from Clean Architecture:
+        - No "Interface Adapters" meta-layer; adapters are primary/secondary
+        - Application Service IS the implementation of the Input Port
+        - No prescribed Output Boundary / Presenter pattern
+        - More flexible, less prescriptive about layer naming
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
